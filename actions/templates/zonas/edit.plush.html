@@ -1,0 +1,41 @@
+<h1>Editar: <%= zona.Nombre %></h1>
+<a href="/zonas" class="btn btn-primary">← Volver</a>
+<br><br>
+
+<div class="form-group">
+  <label>Nombre</label>
+  <input type="text" id="nombre" value="<%= zona.Nombre %>">
+</div>
+<div class="form-group">
+  <label>Tipo</label>
+  <select id="tipo">
+    <option value="Reserva">Reserva</option>
+    <option value="Pesca">Pesca</option>
+    <option value="Navegacion">Navegacion</option>
+    <option value="Restringida">Restringida</option>
+  </select>
+</div>
+<div class="form-group">
+  <label>Descripcion</label>
+  <input type="text" id="descripcion" value="<%= zona.Descripcion %>">
+</div>
+<button onclick="actualizar()" class="btn btn-success">Actualizar</button>
+
+<script>
+document.getElementById('tipo').value = '<%= zona.Tipo %>';
+
+function actualizar() {
+  fetch('/zonas/<%= zona.ID %>', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      nombre:      document.getElementById('nombre').value,
+      tipo:        document.getElementById('tipo').value,
+      descripcion: document.getElementById('descripcion').value,
+    })
+  }).then(r => {
+    if(r.ok || r.redirected) window.location.href = '/zonas';
+    else alert('Error al actualizar');
+  });
+}
+</script>

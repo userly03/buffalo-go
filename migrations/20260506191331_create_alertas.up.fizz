@@ -1,0 +1,10 @@
+create_table("alertas") {
+	t.Column("id", "uuid", {primary: true})
+	t.Column("embarcacion_id", "string", {})
+	t.Column("tipo", "string", {})
+	t.Column("descripcion", "string", {})
+	t.Column("fecha", "string", {})
+	t.Column("estado", "string", {})
+	t.Column("prioridad", "string", {})
+	t.Timestamps()
+}

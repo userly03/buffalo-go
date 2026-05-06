@@ -66,6 +66,10 @@ func App() *buffalo.App {
 		// Remove to disable this.
 		app.Use(popmw.Transaction(models.DB))
 		app.GET("/", HomeHandler)
+		app.Resource("/embarcacions", EmbarcacionsResource{})
+		app.Resource("/alertas", AlertasResource{})
+		app.Resource("/zonas", ZonasResource{})
+		app.Resource("/incidentes", IncidentesResource{})
 	})
 
 	return app

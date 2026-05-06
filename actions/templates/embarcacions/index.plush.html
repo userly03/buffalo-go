@@ -1,0 +1,30 @@
+<h1>🚢 Embarcaciones</h1>
+<a href="/embarcacions/new" class="btn btn-success">+ Nueva Embarcación</a>
+<br><br>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Bandera</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <%= for (embarcacion) in embarcacions { %>
+    <tr>
+      <td><strong><%= embarcacion.Nombre %></strong></td>
+      <td><%= embarcacion.Tipo %></td>
+      <td><%= embarcacion.Bandera %></td>
+      <td><%= embarcacion.Estado %></td>
+      <td>
+        <a href="/embarcacions/<%= embarcacion.ID %>" class="btn btn-primary">Ver</a>
+        <a href="/embarcacions/<%= embarcacion.ID %>/edit" class="btn btn-warning">Editar</a>
+        <a href="/embarcacions/<%= embarcacion.ID %>/destroy" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

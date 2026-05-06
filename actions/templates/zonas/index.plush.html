@@ -1,0 +1,28 @@
+<h1>🗺️ Zonas Maritimas</h1>
+<a href="/zonas/new" class="btn btn-success">+ Nueva Zona</a>
+<br><br>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Descripcion</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <%= for (zona) in zonas { %>
+    <tr>
+      <td><strong><%= zona.Nombre %></strong></td>
+      <td><%= zona.Tipo %></td>
+      <td><%= zona.Descripcion %></td>
+      <td>
+        <a href="/zonas/<%= zona.ID %>" class="btn btn-primary">Ver</a>
+        <a href="/zonas/<%= zona.ID %>/edit" class="btn btn-warning">Editar</a>
+        <a href="/zonas/<%= zona.ID %>/destroy" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

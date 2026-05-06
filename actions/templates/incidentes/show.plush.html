@@ -1,0 +1,15 @@
+<h1>🆘 Incidente SAR</h1>
+<a href="/incidentes" class="btn btn-primary">← Volver</a>
+<a href="/incidentes/<%= incidente.ID %>/edit" class="btn btn-warning">Editar</a>
+<br><br>
+
+<table>
+  <tr><th>ID</th><td><%= incidente.ID %></td></tr>
+  <tr><th>Tipo</th><td><%= incidente.TipoIncidente %></td></tr>
+  <tr><th>Descripcion</th><td><%= incidente.Descripcion %></td></tr>
+  <tr><th>Estado</th><td><%= incidente.Estado %></td></tr>
+  <tr><th>Personas Rescatadas</th><td><%= incidente.PersonasRescatadas %></td></tr>
+  <tr><th>Fecha Inicio</th><td><%= incidente.FechaInicio %></td></tr>
+  <tr><th>Fecha Fin</th><td><%= incidente.FechaFin %></td></tr>
+  <tr><th>Creado</th><td><%= incidente.CreatedAt %></td></tr>
+</table>

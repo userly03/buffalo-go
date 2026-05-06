@@ -1,0 +1,52 @@
+<h1>Editar Incidente</h1>
+<a href="/incidentes" class="btn btn-primary">← Volver</a>
+<br><br>
+
+<div class="form-group">
+  <label>Tipo de Incidente</label>
+  <select id="tipo_incidente">
+    <option value="Averia mecanica">Averia mecanica</option>
+    <option value="Persona al agua">Persona al agua</option>
+    <option value="Incendio">Incendio</option>
+    <option value="Colision">Colision</option>
+    <option value="Naufragio parcial">Naufragio parcial</option>
+  </select>
+</div>
+<div class="form-group">
+  <label>Descripcion</label>
+  <input type="text" id="descripcion" value="<%= incidente.Descripcion %>">
+</div>
+<div class="form-group">
+  <label>Estado</label>
+  <select id="estado">
+    <option value="En curso">En curso</option>
+    <option value="Resuelto">Resuelto</option>
+    <option value="Cancelado">Cancelado</option>
+  </select>
+</div>
+<div class="form-group">
+  <label>Personas Rescatadas</label>
+  <input type="number" id="personas_rescatadas" value="<%= incidente.PersonasRescatadas %>" min="0">
+</div>
+<button onclick="actualizar()" class="btn btn-success">Actualizar</button>
+
+<script>
+document.getElementById('tipo_incidente').value = '<%= incidente.TipoIncidente %>';
+document.getElementById('estado').value = '<%= incidente.Estado %>';
+
+function actualizar() {
+  fetch('/incidentes/<%= incidente.ID %>', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      tipo_incidente:      document.getElementById('tipo_incidente').value,
+      descripcion:         document.getElementById('descripcion').value,
+      estado:              document.getElementById('estado').value,
+      personas_rescatadas: parseInt(document.getElementById('personas_rescatadas').value),
+    })
+  }).then(r => {
+    if(r.ok || r.redirected) window.location.href = '/incidentes';
+    else alert('Error al actualizar');
+  });
+}
+</script>

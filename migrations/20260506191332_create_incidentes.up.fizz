@@ -1,0 +1,11 @@
+create_table("incidentes") {
+	t.Column("id", "uuid", {primary: true})
+	t.Column("embarcacion_id", "string", {})
+	t.Column("tipo_incidente", "string", {})
+	t.Column("descripcion", "string", {})
+	t.Column("fecha_inicio", "string", {})
+	t.Column("fecha_fin", "string", {})
+	t.Column("estado", "string", {})
+	t.Column("personas_rescatadas", "string", {})
+	t.Timestamps()
+}

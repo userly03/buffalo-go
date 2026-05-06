@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: casper
+      POSTGRES_PASSWORD: rfox06
+      POSTGRES_DB: maritime_buffalo_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      GO_ENV: development
+      DATABASE_URL: postgres://casper:rfox06@db:5432/maritime_buffalo_development?sslmode=disable
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+
+volumes:
+  pgdata:

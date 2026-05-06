@@ -1,0 +1,30 @@
+<h1>🚨 Alertas</h1>
+<a href="/alertas/new" class="btn btn-success">+ Nueva Alerta</a>
+<br><br>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tipo</th>
+      <th>Descripcion</th>
+      <th>Estado</th>
+      <th>Prioridad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <%= for (alerta) in alertas { %>
+    <tr>
+      <td><%= alerta.Tipo %></td>
+      <td><%= alerta.Descripcion %></td>
+      <td><%= alerta.Estado %></td>
+      <td><%= alerta.Prioridad %></td>
+      <td>
+        <a href="/alertas/<%= alerta.ID %>" class="btn btn-primary">Ver</a>
+        <a href="/alertas/<%= alerta.ID %>/edit" class="btn btn-warning">Editar</a>
+        <a href="/alertas/<%= alerta.ID %>/destroy" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

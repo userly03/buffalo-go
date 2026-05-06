@@ -1,0 +1,30 @@
+<h1>🆘 Incidentes SAR</h1>
+<a href="/incidentes/new" class="btn btn-success">+ Nuevo Incidente</a>
+<br><br>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tipo</th>
+      <th>Descripcion</th>
+      <th>Estado</th>
+      <th>Rescatados</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <%= for (incidente) in incidentes { %>
+    <tr>
+      <td><%= incidente.TipoIncidente %></td>
+      <td><%= incidente.Descripcion %></td>
+      <td><%= incidente.Estado %></td>
+      <td><%= incidente.PersonasRescatadas %></td>
+      <td>
+        <a href="/incidentes/<%= incidente.ID %>" class="btn btn-primary">Ver</a>
+        <a href="/incidentes/<%= incidente.ID %>/edit" class="btn btn-warning">Editar</a>
+        <a href="/incidentes/<%= incidente.ID %>/destroy" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

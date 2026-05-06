@@ -30,3 +30,9 @@ generated/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+/tmp/
+/public/assets/
+/vendor/
+*.log
+*.test
+.env

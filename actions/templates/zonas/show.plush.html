@@ -1,0 +1,12 @@
+<h1>🗺️ <%= zona.Nombre %></h1>
+<a href="/zonas" class="btn btn-primary">← Volver</a>
+<a href="/zonas/<%= zona.ID %>/edit" class="btn btn-warning">Editar</a>
+<br><br>
+
+<table>
+  <tr><th>ID</th><td><%= zona.ID %></td></tr>
+  <tr><th>Nombre</th><td><%= zona.Nombre %></td></tr>
+  <tr><th>Tipo</th><td><%= zona.Tipo %></td></tr>
+  <tr><th>Descripcion</th><td><%= zona.Descripcion %></td></tr>
+  <tr><th>Creado</th><td><%= zona.CreatedAt %></td></tr>
+</table>

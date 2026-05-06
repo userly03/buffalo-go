@@ -1,0 +1,13 @@
+<h1>🚨 Alerta</h1>
+<a href="/alertas" class="btn btn-primary">← Volver</a>
+<a href="/alertas/<%= alerta.ID %>/edit" class="btn btn-warning">Editar</a>
+<br><br>
+
+<table>
+  <tr><th>ID</th><td><%= alerta.ID %></td></tr>
+  <tr><th>Tipo</th><td><%= alerta.Tipo %></td></tr>
+  <tr><th>Descripcion</th><td><%= alerta.Descripcion %></td></tr>
+  <tr><th>Estado</th><td><%= alerta.Estado %></td></tr>
+  <tr><th>Prioridad</th><td><%= alerta.Prioridad %></td></tr>
+  <tr><th>Creado</th><td><%= alerta.CreatedAt %></td></tr>
+</table>

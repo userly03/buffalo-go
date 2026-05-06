@@ -1,0 +1,14 @@
+<h1>🚢 <%= embarcacion.Nombre %></h1>
+<a href="/embarcacions" class="btn btn-primary">← Volver</a>
+<a href="/embarcacions/<%= embarcacion.ID %>/edit" class="btn btn-warning">Editar</a>
+<br><br>
+
+<table>
+  <tr><th>ID</th><td><%= embarcacion.ID %></td></tr>
+  <tr><th>Nombre</th><td><%= embarcacion.Nombre %></td></tr>
+  <tr><th>Tipo</th><td><%= embarcacion.Tipo %></td></tr>
+  <tr><th>Bandera</th><td><%= embarcacion.Bandera %></td></tr>
+  <tr><th>Estado</th><td><%= embarcacion.Estado %></td></tr>
+  <tr><th>Creado</th><td><%= embarcacion.CreatedAt %></td></tr>
+  <tr><th>Actualizado</th><td><%= embarcacion.UpdatedAt %></td></tr>
+</table>
